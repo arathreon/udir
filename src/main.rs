@@ -33,7 +33,7 @@ fn main_inner(source: PathBuf, target: PathBuf, directories_to_skip: HashSet<Pat
     let failed_directories = file_handling::create_directories(&directories);
     let failed_files = file_handling::copy_files(&files);
 
-    if !failed_files.is_empty() {
+    if !failed_directories.is_empty() {
         println!("Failed to create directories:");
         for directory in failed_directories {
             println!("    {}", directory.path.display());
